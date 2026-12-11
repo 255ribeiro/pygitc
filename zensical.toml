@@ -4,8 +4,8 @@
 [project]
 site_name = "pygitc"
 site_description = "A friendly, safe Git CLI built on GitPython, with first-class submodule support"
-site_url = "https://OWNER.github.io/pygitc/"
-repo_url = "https://github.com/OWNER/pygitc"
+site_url = "https://255ribeiro.github.io/pygitc/"
+repo_url = "https://github.com/255ribeiro/pygitc"
 repo_name = "pygitc"
 docs_dir = "docs"
 site_dir = "site"
