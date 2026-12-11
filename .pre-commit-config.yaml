@@ -1,0 +1,21 @@
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+  - repo: local
+    hooks:
+      - id: mypy
+        name: mypy
+        entry: poetry run mypy
+        language: system
+        pass_filenames: false
+        types: [python]
+      - id: cli-docs
+        name: CLI reference is up to date
+        entry: poetry run python scripts/gen_cli_docs.py --check
+        language: system
+        pass_filenames: false
+        files: ^src/pygitc/(cli|commands/.*)\.py$

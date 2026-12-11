@@ -1,0 +1,94 @@
+[project]
+name = "pygitc"
+version = "0.1.0"
+description = "A friendly, safe Git CLI built on GitPython, with first-class submodule support"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Fernando Ferraz Ribeiro" }]
+requires-python = ">=3.10,<4.0"
+keywords = ["git", "cli", "gitpython", "submodule"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Topic :: Software Development :: Version Control :: Git",
+    "Typing :: Typed",
+]
+dependencies = [
+    "click (>=8.1,<9.0)",
+    "gitpython (>=3.1.43,<4.0)",
+]
+
+[project.urls]
+Homepage = "https://github.com/255ribeiro/pygitc"
+Documentation = "https://255ribeiro.github.io/pygitc"
+Repository = "https://github.com/255ribeiro/pygitc"
+Changelog = "https://github.com/255ribeiro/pygitc/blob/main/CHANGELOG.md"
+
+[project.scripts]
+pygitc = "pygitc.cli:main"
+
+# ---------------------------------------------------------------- Poetry
+[tool.poetry]
+requires-poetry = ">=2.0"
+packages = [{ include = "pygitc", from = "src" }]
+include = [{ path = "src/pygitc/py.typed", format = ["sdist", "wheel"] }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = ">=8.3"
+pytest-cov = ">=6.0"
+pytest-xdist = ">=3.6"
+ruff = ">=0.8"
+mypy = ">=1.13"
+pre-commit = ">=4.0"
+
+[tool.poetry.group.docs]
+optional = true
+
+[tool.poetry.group.docs.dependencies]
+zensical = { version = ">=0.1.6", python = ">=3.11" }   # docs build needs 3.11+
+
+# ---------------------------------------------------------------- Tools
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+    "slow: end-to-end tests that run many git commands",
+    "needs_subtree: requires the `git subtree` command",
+]
+
+[tool.coverage.run]
+source = ["pygitc"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+fail_under = 85
+exclude_also = ["if TYPE_CHECKING:", "raise NotImplementedError"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "PTH", "C4"]
+ignore = ["SIM105", "RUF001", "E501", "PTH100", "PTH101", "PTH105"]  # formatter owns line length; os calls are deliberate
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["git.*"]
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------- Build
+[build-system]
+requires = ["poetry-core>=2.0,<3.0"]
+build-backend = "poetry.core.masonry.api"
