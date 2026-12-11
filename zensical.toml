@@ -9,7 +9,7 @@ repo_url = "https://github.com/OWNER/pygitc"
 repo_name = "pygitc"
 docs_dir = "docs"
 site_dir = "site"
-copyright = "Copyright &copy; 2026 pygitc contributors - MIT License"
+copyright = "Copyright &copy; 2026 pygitc Fernando Ferraz Ribeiro - MIT License"
 
 nav = [
   { "Home" = "index.md" },
